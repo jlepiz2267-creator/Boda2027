@@ -166,6 +166,7 @@ input[type=text],input[type=number],textarea {background:#fffdf8;}
 .musica-boda summary::after {content:none;}
 .musica-boda iframe {display:block;width:100%;max-width:480px;min-height:200px;aspect-ratio:16/9;border:0;margin:0 auto;}
 .musica-boda a {display:inline-block;color:#d4ba89;font-size:.8rem;padding:8px;}
+.musica-boda button {background:transparent;border:0;color:#d4ba89;font:inherit;font-size:.85rem;letter-spacing:.08em;padding:14px 16px;cursor:pointer;min-height:44px;}.musica-boda button:focus-visible {outline:2px solid #d4ba89;}.musica-boda p {font-size:.8rem;padding-bottom:10px;}
 </style>
 </head>
 <body>
@@ -182,9 +183,9 @@ input[type=text],input[type=number],textarea {background:#fffdf8;}
     <div class="caja"><b id="c-seg">--</b><span>segundos</span></div>
   </div>
   </header>
-  <details class="musica-boda" id="musica-boda"><summary>♫ Escuchá nuestra canción</summary><div id="musica-video"></div><a href="https://youtu.be/qGoBBTxhmYI" target="_blank" rel="noopener">Abrir en YouTube</a></details>
+  <div class="musica-boda" id="musica-boda"><button type="button" id="musica-toggle" aria-pressed="false">♫ Escuchá nuestra canción</button><audio id="musica-audio" src="san-lucas.mp3" preload="none" loop></audio><p id="musica-error" role="status" hidden>No se pudo reproducir la canción. Intentá nuevamente.</p></div>
 <script>
-(()=>{const panel=document.getElementById('musica-boda'),slot=document.getElementById('musica-video');panel.addEventListener('toggle',()=>{if(!panel.open){slot.replaceChildren();return;}const frame=document.createElement('iframe');frame.src='https://www.youtube-nocookie.com/embed/qGoBBTxhmYI?autoplay=1&playsinline=1&loop=1&playlist=qGoBBTxhmYI';frame.title='Nuestra canción en YouTube';frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';slot.appendChild(frame);});})();
+(()=>{const audio=document.getElementById('musica-audio'),btn=document.getElementById('musica-toggle'),error=document.getElementById('musica-error');audio.volume=.3;function sync(){btn.textContent=audio.paused?'♫ Escuchá nuestra canción':'Ⅱ Pausar música';btn.setAttribute('aria-pressed',String(!audio.paused));}audio.addEventListener('play',sync);audio.addEventListener('pause',sync);btn.addEventListener('click',async()=>{error.hidden=true;if(!audio.paused){audio.pause();return;}try{await audio.play();}catch(e){error.hidden=false;sync();}});})();
 </script>
 
 
