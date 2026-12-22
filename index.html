@@ -182,9 +182,30 @@ footer {padding-top:24px;}
 footer .detalle-boda {max-width:120px;margin:0 auto 12px;}
 .firma-final {display:flex;align-items:center;justify-content:center;gap:14px;margin:16px auto 0;}
 .firma-final::before,.firma-final::after {content:"";width:42px;height:1px;background:#485500;}
+ 
+/* Apertura de la invitación */
+.sobre-inicio{position:fixed;inset:0;z-index:1000;background:#e6dfd1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;color:#34392b;transition:opacity .45s;overflow:hidden;}
+.sobre-inicio[hidden]{display:none;}
+.sobre-nombres{font:italic 2rem Georgia,serif;text-align:center;}
+.sobre-fecha{font-size:.75rem;letter-spacing:.2em;text-align:center;}
+.sobre-cuerpo{position:relative;width:min(340px,85vw);aspect-ratio:1.55;background:#d9ccb4;perspective:900px;box-shadow:0 12px 30px #51452e33;}
+.sobre-carta{position:absolute;inset:7px 12px;background:#f6f1e8;display:grid;place-content:center;text-align:center;font:italic 1.6rem Georgia,serif;transition:transform .8s .45s;}
+.sobre-frente{position:absolute;inset:0;background:#eee4d2;clip-path:polygon(0 0,50% 65%,100% 0,100% 100%,0 100%);}
+.sobre-frente:after{content:"";position:absolute;inset:0;background:#f3ecdf;clip-path:polygon(0 100%,50% 38%,100% 100%);}
+.sobre-solapa{position:absolute;inset:0;background:linear-gradient(145deg,#faf5ea,#e2d5bd);clip-path:polygon(0 0,100% 0,50% 68%);transform-origin:top;transition:transform .65s;filter:drop-shadow(0 2px 2px #77664b44);}
+.sobre-sello{position:absolute;left:50%;top:65%;transform:translate(-50%,-50%);width:76px;height:76px;border:2px solid #626d24;border-radius:46% 51% 47% 49%;background:radial-gradient(at 30% 25%,#85904a,#485500 65%,#303a08);box-shadow:0 4px 8px #0004,inset 0 0 0 5px #ffffff12;display:grid;place-items:center;cursor:pointer;transition:opacity .2s;}
+.sobre-sello:focus-visible{outline:3px solid #34392b;outline-offset:5px;}
+.sobre-ayuda{font:1rem Georgia,serif;}
+.sobre-abierto .sobre-sello{opacity:0;pointer-events:none;}
+.sobre-abierto .sobre-solapa{transform:rotateX(180deg);}
+.sobre-abierto .sobre-carta{transform:translateY(-75%);}
+.sobre-salida{opacity:0;pointer-events:none;}
+body.sobre-bloqueado{overflow:hidden;}
+@media(prefers-reduced-motion:reduce){.sobre-inicio,.sobre-carta,.sobre-solapa,.sobre-sello{transition:none;}}
 </style>
 </head>
 <body>
+<div class="sobre-inicio" id="sobre-inicio" role="dialog" aria-modal="true" aria-label="Abrir invitación"><div class="sobre-nombres">Adriana y Juan</div><div class="sobre-fecha">18 DE DICIEMBRE DE 2027</div><div class="sobre-cuerpo"><div class="sobre-carta">Nos casamos<br>Adriana y Juan</div><div class="sobre-frente"></div><div class="sobre-solapa"></div><button class="sobre-sello" id="sobre-sello" type="button" aria-label="Abrir invitación"><svg role="img" aria-label="Monograma de Adriana y Juan" viewBox="240 245 1055 1020" width="48" height="46" style="display:block"><path fill="#d9d9a7" fill-rule="evenodd" d="M980,697L1061,677L1062,575L1069,544L1075,534L1089,522L1117,513L1142,512L1142,502L905,502L905,513L940,517L957,525L968,535L975,548L979,565Z M736,262L696,334L594,560L591,562L524,563L460,576L396,601L350,629L306,668L280,703L261,747L256,774L256,798L261,825L268,845L281,869L305,897L330,916L357,930L409,944L428,946L486,944L522,937L571,922L635,895L848,785L852,787L872,842L873,857L869,868L862,876L852,881L832,884L831,890L833,892L983,892L984,975L981,1015L972,1063L958,1104L938,1142L919,1167L892,1192L875,1203L847,1215L815,1221L783,1220L744,1210L724,1200L698,1181L676,1157L659,1129L649,1102L644,1075L645,1041L651,1015L664,987L679,967L697,951L726,935L757,928L758,924L721,923L700,927L652,947L614,977L594,1003L583,1024L573,1062L573,1091L578,1116L595,1154L609,1173L629,1193L672,1222L709,1237L756,1247L813,1248L856,1241L887,1231L914,1219L950,1196L967,1182L1000,1147L1017,1123L1038,1084L1056,1031L1064,971L1062,710L1076,705L1109,701L1141,701L1174,707L1191,713L1214,727L1231,744L1242,764L1246,779L1246,802L1240,823L1231,839L1207,864L1180,878L1151,884L1151,890L1183,891L1201,887L1228,875L1242,865L1262,843L1274,820L1279,797L1279,776L1274,755L1261,731L1246,715L1224,700L1194,688L1147,681L1097,683L1019,699L952,720L892,743L817,776L623,876L577,896L531,912L482,922L427,922L385,910L364,899L342,882L315,849L305,828L299,807L298,768L309,729L327,696L341,678L382,640L436,608L482,591L538,581L575,580L584,582L521,719L490,778L476,796L455,814L429,824L410,825L407,827L409,833L595,832L593,825L567,822L548,813L534,795L532,770L543,735L609,584L649,592L688,605L726,622L783,656L811,679L839,752L911,723L902,693L839,528L743,264Z M980,731L982,733L983,788L982,870L969,856L958,838L925,756L927,751Z M699,384L736,476L795,639L755,612L709,589L663,573L617,563Z"/></svg></button></div><p class="sobre-ayuda">Tocá el sello para abrir</p></div>
 <main class="tarjeta-pagina">
 
   <!-- PORTADA -->
@@ -389,5 +410,6 @@ form.addEventListener('submit', async e => {
   btn.disabled = false; btn.textContent = 'Enviar confirmación';
 });
 </script>
+<script>(()=>{const sobre=document.getElementById('sobre-inicio'),sello=document.getElementById('sobre-sello'),main=document.querySelector('main');document.body.classList.add('sobre-bloqueado');main.inert=true;sello.focus({preventScroll:true});sello.addEventListener('click',()=>{sobre.classList.add('sobre-abierto');sello.disabled=true;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(()=>{sobre.classList.add('sobre-salida');setTimeout(()=>{sobre.hidden=true;main.inert=false;document.body.classList.remove('sobre-bloqueado');window.scrollTo(0,0);},reduced?0:450);},reduced?0:1400);},{once:true});})();</script>
 </body>
 </html>
