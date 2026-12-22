@@ -297,7 +297,7 @@ body.sobre-bloqueado{overflow:hidden;}
     <h2>Confirmá tu asistencia</h2>
     <p class="dato menor">Hasta el 12 de agosto de 2027</p>
 
-    <p id="cupo-prueba" class="dato" hidden></p>
+    <div id="cupo-prueba" hidden style="text-align:center;padding:24px 8px 30px"><div id="cupo-nombre" style="font-size:1.4rem;font-weight:600;margin-bottom:16px"></div><div id="cupo-frase" style="font-size:.95rem;color:#626657"></div><div id="cupo-numero" style="font-size:2.2rem;font-weight:600;color:#485500;margin:12px 0"></div><div id="cupo-unidad" style="letter-spacing:.28em;color:#485500;font-weight:500;margin-bottom:18px"></div><div style="font-size:.95rem;color:#626657">Para compartir este día tan especial.</div></div>
     <form id="form-rsvp" novalidate>
       <div>
         <label class="etq" for="nombre">Nombre y apellido</label>
@@ -399,11 +399,11 @@ const form = $('form-rsvp'), estado = $('mensaje-estado');
 const demos = new Map([['demo-a71',['Andrea',1]],['demo-c82',['Carlos y María',2]],['demo-f94',['Familia Rodríguez',4]]]);
 const demo = demos.get(new URLSearchParams(location.search).get('invitacion'));
 if(demo){
- const aviso=$('cupo-prueba'); aviso.hidden=false; aviso.textContent=demo[0]+': hemos reservado '+demo[1]+(demo[1]===1?' espacio':' espacios')+' para compartir este día.';
+ const aviso=$('cupo-prueba'); aviso.hidden=false; $('cupo-nombre').textContent=demo[0]; $('cupo-frase').textContent=demo[1]===1?'Hemos reservado para vos':'Hemos reservado para ustedes'; $('cupo-numero').textContent=demo[1]; $('cupo-unidad').textContent=demo[1]===1?'ESPACIO':'ESPACIOS';
  const selector=document.createElement('select'); selector.id='personas'; selector.name='personas'; selector.style.cssText='width:100%;font:inherit;padding:12px;border:1px solid #aaa;border-radius:4px;background:transparent;color:inherit';
  for(let i=1;i<=demo[1];i++)selector.add(new Option(i===1?'1 persona':i+' personas',String(i)));
  $('personas').replaceWith(selector);
- form.nombre.value=demo[0];
+ form.nombre.value=demo[0]; form.nombre.readOnly=true; form.nombre.closest('div').hidden=true;
 }
 form.addEventListener('change', () => {
   $('bloque-si').classList.toggle('oculto', form.viene.value !== 'Sí');
