@@ -207,7 +207,7 @@ input[type=text],input[type=number],textarea {background:#fffdf8;}
 <img class="foto-iglesia" src="file_00000000a4ec81f598779fd6f880e75d.png" alt="Templo Católico de San José de la Montaña" width="1240" height="1500">
 
     <svg class="icono" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="24" height="22" rx="3"/><path d="M4 12h24M10 3v6M22 3v6M10 17h2M15 17h2M20 17h2M10 22h2M15 22h2"/></svg>
-    <p class="dato">Sábado 18 de diciembre de 2027<br>3:00 pm</p>
+    <p class="dato">Sábado 18 de diciembre de 2027<br>2:30 pm</p>
 
     <hr class="linea corta">
 
@@ -308,7 +308,7 @@ input[type=text],input[type=number],textarea {background:#fffdf8;}
 <script>
 /* ================== CONFIGURACIÓN ================== */
 // Fecha del casamiento (hora de Costa Rica, UTC-6)
-const FECHA_BODA = new Date('2027-12-18T15:00:00-06:00');
+const FECHA_BODA = new Date('2027-12-18T14:30:00-06:00');
 // Acá va la URL de tu Apps Script (la conseguimos en la etapa 2). Mientras esté vacía, el formulario funciona en "modo prueba".
 const URL_APPS_SCRIPT = 'https://script.google.com/macros/s/AKfycbwLIVkVu6OFamOlI0JFskayZHvbfuA5LKFOFKafRXlQdW2ZAsnJLcflW7Ertpds0WTu/exec';
 
@@ -331,7 +331,7 @@ $('btn-calendario').addEventListener('click', () => {
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Boda Adriana y Juan//ES', 'BEGIN:VEVENT',
     'UID:boda-juan-adriana-20271218@invitacion',
     'DTSTAMP:20261220T000000Z',
-    'DTSTART:20271218T210000Z',   // 3:00 pm Costa Rica = 21:00 UTC
+    'DTSTART:20271218T203000Z',   // 2:30 pm Costa Rica = 20:30 UTC
     'DTEND:20271218T230000Z',
     'SUMMARY:Casamiento de Adriana y Juan',
     'LOCATION:Templo Católico de San José de la Montaña\\, Barva\\, Heredia',
