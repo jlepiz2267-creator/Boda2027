@@ -203,6 +203,7 @@ footer .detalle-boda {max-width:120px;margin:0 auto 12px;}
 body.sobre-bloqueado{overflow:hidden;}
 @media(prefers-reduced-motion:reduce){.sobre-inicio,.sobre-carta,.sobre-solapa,.sobre-sello{transition:none;}}
  .sobre-sello{border:0;border-radius:43% 49% 44% 51% / 48% 43% 52% 46%;box-shadow:1px 4px 7px #0004,inset 0 0 0 5px #ffffff12,inset 0 -3px 5px #0003;outline:none;} .sobre-sello:focus:not(:focus-visible){outline:none;} .sobre-cuerpo{background:#ded3be;} .sobre-solapa{background:linear-gradient(155deg,#fffaf0,#e3d7c1);filter:drop-shadow(0 3px 3px #77664b55);} .sobre-frente{background:linear-gradient(120deg,#e4d9c5,#f5edde 50%,#e4d9c5);} .sobre-frente:after{background:linear-gradient(0deg,#eee4d2,#faf4e8);} 
+.sobre-abierto .sobre-solapa{z-index:0;}.sobre-abierto .sobre-carta{z-index:1;}.sobre-abierto .sobre-frente{z-index:2;}.sobre-abierto .sobre-ayuda{opacity:0;}.sobre-abierto .sobre-sello{z-index:3;}
 </style>
 </head>
 <body>
@@ -411,6 +412,6 @@ form.addEventListener('submit', async e => {
   btn.disabled = false; btn.textContent = 'Enviar confirmación';
 });
 </script>
-<script>(()=>{const sobre=document.getElementById('sobre-inicio'),sello=document.getElementById('sobre-sello'),main=document.querySelector('main');document.body.classList.add('sobre-bloqueado');main.inert=true;sello.addEventListener('click',()=>{sobre.classList.add('sobre-abierto');sello.disabled=true;const audio=document.getElementById('musica-audio');if(audio&&audio.paused){audio.currentTime=23;audio.play().catch(()=>{});}const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(()=>{sobre.classList.add('sobre-salida');setTimeout(()=>{sobre.hidden=true;main.inert=false;document.body.classList.remove('sobre-bloqueado');window.scrollTo(0,0);},reduced?0:450);},reduced?0:1400);},{once:true});})();</script>
+<script>(()=>{const sobre=document.getElementById('sobre-inicio'),sello=document.getElementById('sobre-sello'),main=document.querySelector('main');document.body.classList.add('sobre-bloqueado');main.inert=true;sello.addEventListener('click',()=>{sobre.classList.add('sobre-abierto');sello.disabled=true;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(()=>{sobre.classList.add('sobre-salida');setTimeout(()=>{sobre.hidden=true;main.inert=false;document.body.classList.remove('sobre-bloqueado');window.scrollTo(0,0);},reduced?0:450);},reduced?0:1400);try{const audio=document.getElementById('musica-audio');if(audio&&audio.paused){audio.play().catch(()=>{});}}catch(e){}},{once:true});})();</script>
 </body>
 </html>
