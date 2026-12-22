@@ -204,6 +204,18 @@ body.sobre-bloqueado{overflow:hidden;}
 @media(prefers-reduced-motion:reduce){.sobre-inicio,.sobre-carta,.sobre-solapa,.sobre-sello{transition:none;}}
  .sobre-sello{border:0;border-radius:43% 49% 44% 51% / 48% 43% 52% 46%;box-shadow:1px 4px 7px #0004,inset 0 0 0 5px #ffffff12,inset 0 -3px 5px #0003;outline:none;} .sobre-sello:focus:not(:focus-visible){outline:none;} .sobre-cuerpo{background:#ded3be;} .sobre-solapa{background:linear-gradient(155deg,#fffaf0,#e3d7c1);filter:drop-shadow(0 3px 3px #77664b55);} .sobre-frente{background:linear-gradient(120deg,#e4d9c5,#f5edde 50%,#e4d9c5);} .sobre-frente:after{background:linear-gradient(0deg,#eee4d2,#faf4e8);} 
 .sobre-abierto .sobre-solapa{z-index:0;}.sobre-abierto .sobre-carta{z-index:1;}.sobre-abierto .sobre-frente{z-index:2;}.sobre-abierto .sobre-ayuda{opacity:0;}.sobre-abierto .sobre-sello{z-index:3;}
+
+/* Acabado de papel y lacre en relieve */
+.sobre-inicio{background:radial-gradient(ellipse at 50% 45%,#eee8dc,#ded6ca);gap:24px;}
+.sobre-cuerpo{background:#e8dfcc;box-shadow:0 9px 12px #55452b38,0 2px 3px #55452b55;border-radius:2px;}
+.sobre-frente{background:linear-gradient(120deg,#e1d6bf,#f1e9d9 50%,#e4d9c4);}
+.sobre-frente:after{background:linear-gradient(0deg,#e9dfcd,#f8f2e6);filter:drop-shadow(0 -1px 1px #fff9);}
+.sobre-solapa{background:linear-gradient(155deg,#faf5e9 0%,#e9dfcb 100%);clip-path:polygon(0 0,100% 0,98% 8%,54% 65%,50% 68%,46% 65%,2% 8%);filter:drop-shadow(0 4px 3px #64523288);}
+.sobre-cuerpo:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");mix-blend-mode:multiply;}
+.sobre-sello{width:clamp(76px,25vw,105px);height:clamp(76px,25vw,105px);z-index:4;border-radius:45% 48% 43% 49% / 49% 43% 50% 44%;background:radial-gradient(ellipse at 32% 22%,#8b963b 0%,#596715 20%,#354400 58%,#63721c 78%,#303c05 100%);box-shadow:0 5px 8px #332b1b55,inset 2px 3px 3px #d8dfa477,inset -3px -4px 4px #1c2609aa;}
+.sobre-sello:before{content:"";position:absolute;inset:9%;border-radius:50%;border:2px solid #a0a85c;box-shadow:0 1px 2px #172300,inset 0 2px 3px #202900,inset 0 -1px 2px #b5bd69;}
+.sobre-sello svg{position:relative;width:53%;height:auto;filter:drop-shadow(1px 2px 1px #182400);}
+.sobre-ayuda{color:#343d20;}
 </style>
 </head>
 <body>
