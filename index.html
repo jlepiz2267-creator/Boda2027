@@ -239,10 +239,11 @@ body.sobre-bloqueado{overflow:hidden;}
 .sobre-carta{transition:transform 1.25s 1.7s cubic-bezier(.2,.65,.25,1);}
 body.sobre-bloqueado .tarjeta-pagina{overflow:visible;}
 .sobre-inicio.sobre-salida{transition:opacity .65s ease-in-out;}.sobre-carta{visibility:hidden;}.sobre-solapa{transition:transform 1s .65s ease-in-out;}
+.sobre-carta{visibility:visible;transition:transform 1.25s 1.7s cubic-bezier(.2,.65,.25,1);font:italic 1.6rem Georgia,serif;}.sobre-abierto .sobre-carta{transform:translateY(-92%);}
 </style>
 </head>
 <body>
-<div class="sobre-inicio" id="sobre-inicio" role="dialog" aria-modal="true" aria-label="Abrir invitación"><div class="sobre-cuerpo"><div class="sobre-carta" aria-hidden="true"></div><div class="sobre-frente"></div><div class="sobre-solapa"></div><button class="sobre-sello" id="sobre-sello" type="button" aria-label="Abrir invitación"><img src="file_00000000799881f5aacb828f527951f9.png" alt="" draggable="false"></button></div><p class="sobre-ayuda">Tocá el sello para abrir</p></div>
+<div class="sobre-inicio" id="sobre-inicio" role="dialog" aria-modal="true" aria-label="Abrir invitación"><div class="sobre-cuerpo"><div class="sobre-carta" aria-hidden="true">Nos casamos</div><div class="sobre-frente"></div><div class="sobre-solapa"></div><button class="sobre-sello" id="sobre-sello" type="button" aria-label="Abrir invitación"><img src="file_00000000799881f5aacb828f527951f9.png" alt="" draggable="false"></button></div><p class="sobre-ayuda">Tocá el sello para abrir</p></div>
 <main class="tarjeta-pagina">
 
   <!-- PORTADA -->
@@ -447,6 +448,6 @@ form.addEventListener('submit', async e => {
   btn.disabled = false; btn.textContent = 'Enviar confirmación';
 });
 </script>
-<script>(()=>{const sobre=document.getElementById('sobre-inicio'),sello=document.getElementById('sobre-sello'),main=document.querySelector('main');document.body.classList.add('sobre-bloqueado');main.inert=true;sello.addEventListener('click',()=>{sello.disabled=true;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const finish=()=>{sobre.hidden=true;main.inert=false;document.body.classList.remove('sobre-bloqueado');window.scrollTo(0,0);};try{const audio=document.getElementById('musica-audio');if(audio&&audio.paused)audio.play().catch(()=>{});}catch(e){}if(reduced){finish();return;}sobre.classList.add('sobre-abierto');setTimeout(()=>{sobre.classList.add('sobre-salida');setTimeout(finish,650);},1900);},{once:true});})();</script>
+<script>(()=>{const sobre=document.getElementById('sobre-inicio'),sello=document.getElementById('sobre-sello'),main=document.querySelector('main');document.body.classList.add('sobre-bloqueado');main.inert=true;sello.addEventListener('click',()=>{sello.disabled=true;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const finish=()=>{sobre.hidden=true;main.inert=false;document.body.classList.remove('sobre-bloqueado');window.scrollTo(0,0);};try{const audio=document.getElementById('musica-audio');if(audio&&audio.paused)audio.play().catch(()=>{});}catch(e){}if(reduced){finish();return;}sobre.classList.add('sobre-abierto');setTimeout(()=>{sobre.classList.add('sobre-salida');setTimeout(finish,650);},3600);},{once:true});})();</script>
 </body>
 </html>
