@@ -196,7 +196,7 @@ input[type=text],input[type=number],textarea {background:#fffdf8;}
   </header>
   <div class="musica-boda" id="musica-boda"><button type="button" id="musica-toggle" aria-pressed="false">♫ Escuchá nuestra canción</button><audio id="musica-audio" src="YTSave.to_YouTube_Media_mloIJgaia44_Kurt-Sonre%C3%ADr-Versi%C3%B3n-Ac%C3%BAstica_006_144p.mp4" preload="none" loop></audio><p id="musica-error" role="status" hidden>No se pudo reproducir la canción. Intentá nuevamente.</p></div>
 <script>
-(()=>{const audio=document.getElementById('musica-audio'),btn=document.getElementById('musica-toggle'),error=document.getElementById('musica-error');audio.volume=.3;function sync(){btn.textContent=audio.paused?'♫ Escuchá nuestra canción':'Ⅱ Pausar música';btn.setAttribute('aria-pressed',String(!audio.paused));}audio.addEventListener('play',sync);audio.addEventListener('pause',sync);btn.addEventListener('click',async()=>{error.hidden=true;if(!audio.paused){audio.pause();return;}try{await audio.play();}catch(e){error.hidden=false;sync();}});})();
+(()=>{const audio=document.getElementById('musica-audio'),btn=document.getElementById('musica-toggle'),error=document.getElementById('musica-error');audio.volume=.3;audio.addEventListener('loadedmetadata',()=>{if(audio.currentTime<27)audio.currentTime=27;},{once:true});function sync(){btn.textContent=audio.paused?'♫ Escuchá nuestra canción':'Ⅱ Pausar música';btn.setAttribute('aria-pressed',String(!audio.paused));}audio.addEventListener('play',sync);audio.addEventListener('pause',sync);btn.addEventListener('click',async()=>{error.hidden=true;if(!audio.paused){audio.pause();return;}try{if(audio.currentTime<27)audio.currentTime=27;await audio.play();}catch(e){error.hidden=false;sync();}});})();
 </script>
 
 
