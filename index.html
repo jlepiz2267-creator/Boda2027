@@ -396,7 +396,7 @@ $('btn-calendario').addEventListener('click', () => {
 
 /* ================== FORMULARIO ================== */
 const form = $('form-rsvp'), estado = $('mensaje-estado');
-const demos = new Map([['demo-a71',['Andrea',1]],['demo-c82',['Carlos y María',2]],['demo-f94',['Familia Rodríguez',4]]]);
+const demos = new Map([['demo-a71',['Andrea',1]],['demo-c82',['Carlos y María',2]],['demo-f94',['Familia Rodríguez',4]],['demo-ze63',['Familia Zarate Espinoza',4]],['demo-nm85',['Nagard y Marcelo',4]]]);
 const demo = demos.get(new URLSearchParams(location.search).get('invitacion'));
 if(demo){
  const aviso=$('cupo-prueba'); aviso.hidden=false; $('cupo-nombre').textContent=demo[0]; $('cupo-frase').textContent=demo[1]===1?'Hemos reservado para vos':'Hemos reservado para ustedes'; $('cupo-numero').textContent=demo[1]; $('cupo-unidad').textContent=demo[1]===1?'ESPACIO':'ESPACIOS';
