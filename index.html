@@ -407,7 +407,10 @@ if(demo){
  const campos=document.createElement('div'); campos.id='nombres-invitados'; selector.parentElement.after(campos);
  const resumen=document.createElement('p'); resumen.style.cssText='font-size:.85rem;color:#626657;margin:12px 0'; campos.after(resumen);
  const actualizar=()=>{const prev=Array.from(campos.querySelectorAll('input')).map(x=>x.value); campos.replaceChildren(); for(let i=0;i<Number(selector.value);i++){const wrap=document.createElement('div');wrap.style.marginBottom='12px';const label=document.createElement('label');label.className='etq';label.htmlFor='invitado-'+i;label.textContent='Invitado '+(i+1);const input=document.createElement('input');input.type='text';input.id=label.htmlFor;input.placeholder='Nombre y apellido';input.value=prev[i]||'';wrap.append(label,input);campos.append(wrap);} resumen.textContent=selector.value+' de '+demo[1]+' espacios utilizados';};
- selector.value=String(demo[1]);selector.addEventListener('change',actualizar);actualizar();
+ selector.value=String(demo[1]);actualizar();selector.parentElement.hidden=true;
+ const instruccion=document.createElement('p');instruccion.textContent='Escribí únicamente los nombres de quienes asistirán.';instruccion.style.cssText='font-size:.95rem;margin-bottom:16px';campos.before(instruccion);
+ const contar=()=>{const n=Array.from(campos.querySelectorAll('input')).filter(x=>x.value.trim()).length;resumen.textContent=n+' de '+demo[1]+' espacios utilizados';};
+ campos.querySelectorAll('label').forEach(x=>x.hidden=true);campos.querySelectorAll('input').forEach((x,i)=>{x.placeholder='Nombre y apellido '+(i+1);x.setAttribute('aria-label',x.placeholder);x.addEventListener('input',contar);});contar();
 }
 form.addEventListener('change', () => {
   $('bloque-si').classList.toggle('oculto', form.viene.value !== 'Sí');
@@ -422,8 +425,9 @@ form.addEventListener('submit', async e => {
   if (!form.viene.value) return mostrar('error', 'Contanos si venís o no.');
 
   if(demo && form.viene.value==='Sí' && (!Number.isInteger(Number(form.personas.value)) || Number(form.personas.value)<1 || Number(form.personas.value)>demo[1])) return mostrar('error','La cantidad supera los espacios reservados.');
-  if(demo && form.viene.value==='Sí' && Array.from($('nombres-invitados').querySelectorAll('input')).some(x=>!x.value.trim())) return mostrar('error','Completá el nombre y apellido de cada invitado.');
-  if(demo) return mostrar('prueba',form.viene.value==='Sí'?'Prueba exitosa: '+form.personas.value+' persona(s) confirmada(s). No se guardó ninguna respuesta.':'Prueba exitosa: no asistirá. No se guardó ninguna respuesta.');
+  const cantidadDemo=demo?Array.from($('nombres-invitados').querySelectorAll('input')).filter(x=>x.value.trim()).length:0;
+  if(demo && form.viene.value==='Sí' && !cantidadDemo) return mostrar('error','Escribí al menos un nombre para confirmar.');
+  if(demo) return mostrar('prueba',form.viene.value==='Sí'?'Prueba exitosa: '+cantidadDemo+' persona(s) confirmada(s). No se guardó ninguna respuesta.':'Prueba exitosa: no asistirá. No se guardó ninguna respuesta.');
   const datos = new URLSearchParams({
     nombre: form.nombre.value.trim(),
     viene: form.viene.value,
